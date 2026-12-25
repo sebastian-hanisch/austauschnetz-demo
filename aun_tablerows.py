@@ -219,7 +219,7 @@ def verdict_table_game(t):
     she = sum(x["shapley_equal"] for x in g.values())
     return "info", (f"In {core} Netzen mit nicht leerem Kern liegt das ausgewogene Ergebnis in {kn(bic, found)} im Kern und der Nukleolus ist in {kn(nb, core)} selbst ein vom Prüfer bestätigtes ausgewogenes Ergebnis. "
                     f"Der Shapley-Wert liegt in {kn(sh, nets)} Netzen im Kern und ist in {kn(she, found)} gleich dem ausgewogenen Ergebnis. "
-                    "Dass der Nukleolus ausgewogen ist, ist hier eine Messung an diesen Netzen, kein Satz.")
+                    "Dass der Nukleolus bei nicht leerem Kern ausgewogen ist, folgt aus der Literatur (er liegt in Kern und Prekern); die Zählung prüft das an diesen Netzen.")
 
 
 # --- Reiter 7 ----------------------------------------------------------------------------------------------------------------------------------------

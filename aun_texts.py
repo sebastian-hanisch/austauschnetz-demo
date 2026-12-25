@@ -55,8 +55,8 @@ ASSUMPTIONS_MARKDOWN = """
 - Keine Spiele auf Netzen mit Aktionen (Netzwerkspiel, öffentliche Güter), keine Netzbildung, keine Mehrparteien-Koalitionsverhandlung: jede Einigung ist zweiseitig.
 
 **Bekannte Probleme und Unsicherheiten**
-- Die Quellen (Kleinberg und Tardos 2008; Bayati u. a.; Azar u. a.; Cook u. a. 1983) sind nur nach Abstract, Suchauszug und Teilen von Bayati u. a. eingeordnet, nicht im Volltext geprüft; die Zahlen der Demo sind eigene Messungen.
-- Die Sätze „stabil existiert genau dann, wenn die LP-Lücke null ist“ und „zu jedem Netz mit stabilem Ergebnis gibt es ein ausgewogenes“ sind hier nicht bewiesen, sondern an Zufallsnetzen und dem Atlas aller kleinen zusammenhängenden Graphen geprüft.
+- Die Literatur (Kleinberg und Tardos 2008; Bayati u. a.; Azar u. a.; Könemann u. a.) ist in den in der README genannten Teilen gelesen; weitere Arbeiten sind nur nach diesen zitiert. Die Messzahlen der Demo sind eigene Messungen.
+- Die Sätze „stabil existiert genau dann, wenn die LP-Lücke null ist“ (Sotomayor, nach Bayati u. a.) und „zu jedem Netz mit stabilem Ergebnis gibt es ein ausgewogenes“ (Kleinberg und Tardos) stammen aus der Literatur. Die Demo beweist sie nicht selbst, sondern prüft sie an Zufallsnetzen und dem Atlas aller kleinen zusammenhängenden Graphen.
 - Die vorgerechneten Reihen sind Zählungen über vier Zufalls-Seeds und hängen vom Netz-Erzeuger ab; andere Erzeuger geben andere Anteile.
 - Die Oberfläche ist im Browser nur stichprobenartig geprüft (Rechner und Telefonbreite).
 """
@@ -100,5 +100,5 @@ Der Nukleolus minimiert lexikografisch die der Größe nach geordneten Übersch�
 **Zwei Lesarten einer Kante** (Wert $w$, Außenoptionen $a_u, a_v$ mit $a_u + a_v \le w$). Anteil von $v$: Nash mit Drohpunkt und das Ausstiegsprinzip (eigene Variante):
 $$y_v^{\text{Nash}} = a_v + \tfrac12\,(w - a_u - a_v),\qquad y_v^{\text{Ausstieg}} = \min\bigl(\max(w/2,\ a_v),\ w - a_u\bigr).$$
 
-**Quellen** (nach Abstract oder Auszug eingeordnet, nicht im Volltext geprüft): Kleinberg und Tardos, „Balanced Outcomes in Social Exchange Networks“, STOC 2008; Bayati, Borgs, Chayes, Kanoria, Montanari, „Bargaining dynamics in exchange networks“ (arXiv 1004.2079; Definitionen, Dynamik und Beispiel aus der ar5iv-Fassung, erste 100 000 von 215 260 Zeichen gelesen); Azar, Birnbaum, Celis, Devanur, Peres, „Convergence of Local Dynamics to Balanced Outcomes in Exchange Networks“ (arXiv 0907.4356, nur Abstract); Cook, Emerson, Gillmore, Yamagishi, „The Distribution of Power in Exchange Networks“, American Journal of Sociology 89 (1983).
+**Quellen** (gelesene Teile und Abgrenzung stehen in der README): Kleinberg und Tardos, „Balanced Outcomes in Social Exchange Networks“, STOC 2008 (ein ausgewogenes Ergebnis existiert genau dann, wenn ein stabiles existiert); Bayati, Borgs, Chayes, Kanoria, Montanari, „Bargaining dynamics in exchange networks“ (arXiv 1004.2079; Definitionen, Dynamik und Beispiel); Azar, Birnbaum, Celis, Devanur, Peres (arXiv 0907.4356; eine andere Dynamik mit festem Matching); Könemann, Pashkovich, Toth (arXiv 1803.03249; Kern, Prekern und Nukleolus im Matching-Spiel).
 """

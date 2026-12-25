@@ -79,7 +79,7 @@ def test_readme_tables_are_built_by_the_same_row_builders(tables):
 def test_hypothesis_table_has_h1_to_h12_with_a_clear_stand():
     rows = re.findall(r"^\| (H\d+) \|(?:\\\||[^|])*\|\s*\*\*([^*]+)\*\*", README, flags=re.M)
     assert [h for h, _ in rows] == [f"H{i}" for i in range(1, 13)]
-    assert [a.split()[0].rstrip(",:") for _, a in rows] == ["Ja", "Ja", "Teilweise", "Ja", "Gestützt", "Nein", "Nein", "Nein", "Teilweise", "Ja", "Ja", "Teilweise"]
+    assert [a.split()[0].rstrip(",:") for _, a in rows] == ["Ja", "Ja", "Teilweise", "Ja", "Ja", "Nein", "Nein", "Nein", "Teilweise", "Ja", "Ja", "Teilweise"]
 
 
 def test_math_blocks_are_display_equations_one_per_block():
@@ -103,7 +103,7 @@ def test_h1_hand_nets_exactly():
     assert exact(N.path(3)) == [0, 1, 0] and exact(N.path(5)) == [0, 1, 0, 1, 0]
     assert exact(N.path(4)) == [F(1, 3), F(2, 3), F(2, 3), F(1, 3)]
     assert exact(N.literature_example()) == [F(3, 2), F(13, 2), 1, 1]
-    has(row_of("H1"), "Weg 3 (0, 1, 0)", "Weg 4 (1/3, 2/3, 2/3, 1/3)", "Weg 5 (0, 1, 0, 1, 0)", "(3/2, 13/2, 1, 1)", "(1,5; 6,5; 1; 1; ar5iv-Text, nicht PDF)")
+    has(row_of("H1"), "Weg 3 (0, 1, 0)", "Weg 4 (1/3, 2/3, 2/3, 1/3)", "Weg 5 (0, 1, 0, 1, 0)", "(3/2, 13/2, 1, 1)", "(1,5; 6,5; 1; 1; Abschnitt 2.1)")
 
 
 def test_h2_even_paths_edge_node_is_one_over_k_plus_one():
@@ -310,5 +310,7 @@ def test_every_readme_section_the_playbook_asks_for_exists():
     assert README.rstrip().endswith("[Regeln setzen, verhandeln, kontrollieren](https://sebastianhanisch.net/konzepte-verhandeln.html).")
 
 
-def test_sources_are_marked_as_not_read_in_full():
-    has(README, "Volltext nicht gelesen", "erste 100 000 von 215 260 Zeichen gelesen", "Abruf des PDF scheiterte", "nur Abstract", "aus dem Gedächtnis genannt, nicht geprüft")
+def test_sources_state_what_was_read_and_what_is_only_cited():
+    has(README, "Satz 4.1 für Kantenwert 1, Satz 5.2 für beliebige Kantenwerte", "Satz 1(b) dieser Fassung", "nicht das edge-balancing von Azar", "Nur nach anderen zitiert, nicht selbst gelesen")
+    for stale in ("aus dem Gedächtnis", "Suchauszug", "nur Abstract", "Abruf des PDF"):
+        assert stale not in README and stale not in T.MATH_MARKDOWN and stale not in T.ASSUMPTIONS_MARKDOWN, stale

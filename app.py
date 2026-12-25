@@ -228,7 +228,7 @@ with tabs[0]:
 with tabs[1]:
     st.subheader("🔬 Experiment E2: Wann gibt es ein stabiles und ein ausgewogenes Ergebnis?")
     st.caption("**Erwartung:** Ein stabiles Ergebnis gibt es genau dann, wenn die LP-Relaxation des Matchings nicht größer ist als das ganzzahlige Matching; zweiseitige Netze und Bäume haben immer eines, Dreiecke und ungerade Kreise nicht. "
-               "Zu jedem Netz mit stabilem Ergebnis sollte es ein ausgewogenes geben (Satz von Kleinberg und Tardos, laut Bayati u. a.; hier gemessen, nicht bewiesen). Ausgewogen schließt stabil ein, die messbare Richtung ist also „stabil, dann ausgewogen“.")
+               "Zu jedem Netz mit stabilem Ergebnis gibt es auch ein ausgewogenes (Satz von Kleinberg und Tardos 2008); gemessen wird hier, ob die Demo eines findet. Ausgewogen schließt stabil ein, die messbare Richtung ist also „stabil, dann ausgewogen“.")
     v_ex = V.verdict_existence(view)
     show(v_ex)
     verdicts.append(v_ex)
@@ -328,7 +328,7 @@ with tabs[4]:
 with tabs[5]:
     st.subheader("🔬 Experiment E6: Kern, Shapley-Wert und Nukleolus")
     st.caption("**Erwartung:** Das Austauschnetz mit Einheitswert ist ein Zuordnungsspiel (Wert einer Koalition = größtes Matching im Teilnetz). Seine stabilen Auszahlungen sind der Kern; das ausgewogene Ergebnis sollte darin liegen; "
-               "ob der Shapley-Wert darin liegt, zählen die Reihen unten. Ob der Nukleolus selbst ausgewogen ist, ist ein Messbefund (Reihen unten), kein Satz. Höchstens 8 Betriebe. `kern-demo` und `shapley-demo` teilen einen Gewinn ohne Netz.")
+               "ob der Shapley-Wert darin liegt, zählen die Reihen unten. Bei nicht leerem Kern ist auch der Nukleolus ausgewogen (das folgt aus der Literatur, siehe README); die Reihen unten prüfen es am Code. Höchstens 8 Betriebe. `kern-demo` und `shapley-demo` teilen einen Gewinn ohne Netz.")
     gv = _game(settings)
     if gv is not None:
         labels = [net.label(i) for i in range(net.n)]
