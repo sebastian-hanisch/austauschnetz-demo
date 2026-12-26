@@ -121,6 +121,17 @@ with st.container(key="kopf"):
     st.title("🕸️ Wer hat im Netz Verhandlungsmacht? Das Austauschnetz")
 st.markdown(T.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/macht-im-netz-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich Betriebe vor, die je zu zweit eine gemeinsame Tour fahren können, aber jeder nur eine. Jede Tour bringt einen Vorteil, den die beiden unter sich aufteilen. Wie viel jemand bekommt, hängt davon ab, was er bei einem anderen Partner haben könnte, und das hängt wieder davon ab, welche Auswahl dieser andere hat. Deshalb ist die Zahl der Nachbarn nur ein Teil der Erklärung: Wer Partner hat, die selbst gut versorgt sind, kann leer ausgehen. Manchmal gibt es keine Aufteilung, die hält, manchmal sehr viele. Die Demo rechnet das für kleine und zufällige Netze aus. Es ist ein vereinfachtes Modell mit erfundenen Netzen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/macht-im-netz-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Austauschnetz", expanded=True):
     st.markdown(T.EXPLAINER)
 
@@ -385,6 +396,26 @@ st.subheader("🚧 Wo die Annahmen enden")
 st.markdown(T.ASSUMPTIONS_MARKDOWN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/macht-im-netz-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Netz aus Betrieben (Knoten) und möglichen Touren (Kanten) mit ihrem Überschuss. Gesucht sind Tauschpaare $M$ und eine Auszahlung $y$ je Betrieb, sodass kein Paar gemeinsam abspringen will (stabil) und jedes Paar den Überschuss über seinen Alternativen gleich teilt (ausgewogen).
+
+| Symbol | Bedeutung |
+|---|---|
+| $u$, $v$ | Betriebe (Knoten) |
+| $w_{uv}$ | Überschuss der Tour zwischen $u$ und $v$ |
+| $M$ | Tauschpaare ohne gemeinsamen Betrieb (Matching) |
+| $y_u$ | Auszahlung von Betrieb $u$, 0 ohne Partner |
+| $a_{u\setminus v}$ | Alternative (Außenoption) von $u$, wenn er nicht mit $v$ tauscht |
+| $\kappa$ | Dämpfung: wie stark ein Schritt der Dynamik den alten Wert ersetzt |
+| $m_{i\to j}$ | Angebot von Betrieb $i$ an Betrieb $j$ |
+| $v(S)$ | größter Gesamtüberschuss, den die Gruppe $S$ unter sich erzielt |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/macht-im-netz-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATH_MARKDOWN)
 
 st.subheader("📄 Ergebnisse als PDF")
